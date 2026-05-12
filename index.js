@@ -15,5 +15,6 @@
  * limitations under the License.
  */
 
-const { tools } = require('playwright-core/lib/coreBundle');
+const { requirePlaywrightCoreModule } = require('./clawgram-core-loader');
+const { tools } = requirePlaywrightCoreModule('lib/coreBundle');
 module.exports = { createConnection: tools.createConnection };

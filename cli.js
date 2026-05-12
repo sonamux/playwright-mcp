@@ -16,8 +16,9 @@
  */
 
 const fs = require('node:fs');
-const { program } = require('playwright-core/lib/utilsBundle');
-const { tools, libCli } = require('playwright-core/lib/coreBundle');
+const { requirePlaywrightCoreModule } = require('./clawgram-core-loader');
+const { program } = requirePlaywrightCoreModule('lib/utilsBundle');
+const { tools, libCli } = requirePlaywrightCoreModule('lib/coreBundle');
 
 if (process.argv.includes('install-browser')) {
   const argv = process.argv.map(arg => arg === 'install-browser' ? 'install' : arg);
@@ -36,6 +37,7 @@ if (process.env.CLAWGRAM_MCP_PATCH_MARKER_FILE) {
     packageName: packageJSON.name,
     packageVersion: packageJSON.version,
     clawgramPatched: true,
+    playwrightCoreDir: process.env.CLAWGRAM_PLAYWRIGHT_CORE_DIR || null,
     at: new Date().toISOString(),
   }, null, 2));
 }
