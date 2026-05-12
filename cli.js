@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+const fs = require('node:fs');
 const { program } = require('playwright-core/lib/utilsBundle');
 const { tools, libCli } = require('playwright-core/lib/coreBundle');
 
@@ -26,6 +27,19 @@ if (process.argv.includes('install-browser')) {
 }
 
 const packageJSON = require('./package.json');
+
+if (process.env.CLAWGRAM_MCP_PATCH_MARKER_FILE) {
+  fs.writeFileSync(process.env.CLAWGRAM_MCP_PATCH_MARKER_FILE, JSON.stringify({
+    pid: process.pid,
+    argv: process.argv.slice(2),
+    cwd: process.cwd(),
+    packageName: packageJSON.name,
+    packageVersion: packageJSON.version,
+    clawgramPatched: true,
+    at: new Date().toISOString(),
+  }, null, 2));
+}
+
 const p = program.version('Version ' + packageJSON.version).name('Playwright MCP');
 tools.decorateMCPCommand(p, packageJSON.version);
 
