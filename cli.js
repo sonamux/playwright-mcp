@@ -16,7 +16,7 @@
  */
 
 const fs = require('node:fs');
-const { requirePlaywrightCoreModule } = require('./clawgram-core-loader');
+const { requirePlaywrightCoreModule } = require('./mynextos-core-loader');
 const { program } = requirePlaywrightCoreModule('lib/utilsBundle');
 const { tools, libCli } = requirePlaywrightCoreModule('lib/coreBundle');
 
@@ -29,15 +29,15 @@ if (process.argv.includes('install-browser')) {
 
 const packageJSON = require('./package.json');
 
-if (process.env.CLAWGRAM_MCP_PATCH_MARKER_FILE) {
-  fs.writeFileSync(process.env.CLAWGRAM_MCP_PATCH_MARKER_FILE, JSON.stringify({
+if (process.env.MYNEXTOS_MCP_PATCH_MARKER_FILE) {
+  fs.writeFileSync(process.env.MYNEXTOS_MCP_PATCH_MARKER_FILE, JSON.stringify({
     pid: process.pid,
     argv: process.argv.slice(2),
     cwd: process.cwd(),
     packageName: packageJSON.name,
     packageVersion: packageJSON.version,
-    clawgramPatched: true,
-    playwrightCoreDir: process.env.CLAWGRAM_PLAYWRIGHT_CORE_DIR || null,
+    mynextosPatched: true,
+    playwrightCoreDir: process.env.MYNEXTOS_PLAYWRIGHT_CORE_DIR || null,
     at: new Date().toISOString(),
   }, null, 2));
 }

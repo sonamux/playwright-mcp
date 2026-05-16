@@ -15,6 +15,6 @@
  * limitations under the License.
  */
 
-const { requirePlaywrightCoreModule } = require('./clawgram-core-loader');
+const { requirePlaywrightCoreModule } = require('./mynextos-core-loader');
 const { tools } = requirePlaywrightCoreModule('lib/coreBundle');
 module.exports = { createConnection: tools.createConnection };

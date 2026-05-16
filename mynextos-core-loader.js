@@ -17,7 +17,7 @@
 const path = require('node:path');
 
 function requirePlaywrightCoreModule(subpath) {
-  const coreDir = process.env.CLAWGRAM_PLAYWRIGHT_CORE_DIR;
+  const coreDir = process.env.MYNEXTOS_PLAYWRIGHT_CORE_DIR;
   if (coreDir)
     return require(path.join(coreDir, subpath));
   return require(`playwright-core/${subpath}`);

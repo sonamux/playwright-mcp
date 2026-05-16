@@ -18,23 +18,23 @@ import fs from 'fs/promises';
 import path from 'path';
 import { test, expect } from './fixtures';
 
-const loaderPath = path.resolve(__dirname, '..', 'clawgram-core-loader.js');
+const loaderPath = path.resolve(__dirname, '..', 'mynextos-core-loader.js');
 
-test('loads playwright-core modules from CLAWGRAM_PLAYWRIGHT_CORE_DIR', async ({}, testInfo) => {
+test('loads playwright-core modules from MYNEXTOS_PLAYWRIGHT_CORE_DIR', async ({}, testInfo) => {
   const fakeCoreDir = testInfo.outputPath('fake-core');
   await fs.mkdir(path.join(fakeCoreDir, 'lib'), { recursive: true });
   await fs.writeFile(path.join(fakeCoreDir, 'lib', 'coreBundle.js'), 'module.exports = { marker: "patched-core" };');
 
-  const oldValue = process.env.CLAWGRAM_PLAYWRIGHT_CORE_DIR;
-  process.env.CLAWGRAM_PLAYWRIGHT_CORE_DIR = fakeCoreDir;
+  const oldValue = process.env.MYNEXTOS_PLAYWRIGHT_CORE_DIR;
+  process.env.MYNEXTOS_PLAYWRIGHT_CORE_DIR = fakeCoreDir;
   delete require.cache[require.resolve(loaderPath)];
   try {
     const { requirePlaywrightCoreModule } = require(loaderPath);
     expect(requirePlaywrightCoreModule('lib/coreBundle')).toEqual({ marker: 'patched-core' });
   } finally {
     if (oldValue === undefined)
-      delete process.env.CLAWGRAM_PLAYWRIGHT_CORE_DIR;
+      delete process.env.MYNEXTOS_PLAYWRIGHT_CORE_DIR;
     else
-      process.env.CLAWGRAM_PLAYWRIGHT_CORE_DIR = oldValue;
+      process.env.MYNEXTOS_PLAYWRIGHT_CORE_DIR = oldValue;
   }
 });
